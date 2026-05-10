@@ -1,0 +1,133 @@
+{
+  "name": "promptvault-copilot",
+  "displayName": "PromptVault — GitHub Copilot Logger",
+  "description": "Automatically logs every GitHub Copilot chat prompt and response to organized daily text files. Never lose a Copilot conversation again.",
+  "version": "1.0.0",
+  "publisher": "promptvault",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_GITHUB_USERNAME/PromptVault.git"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/PromptVault#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR_GITHUB_USERNAME/PromptVault/issues"
+  },
+  "keywords": [
+    "copilot",
+    "github copilot",
+    "ai",
+    "logger",
+    "prompt",
+    "chat",
+    "history",
+    "log",
+    "enterprise",
+    "productivity"
+  ],
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": ["AI", "Other"],
+  "icon": "icons/icon128.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "promptvault.copilot",
+        "fullName": "PromptVault",
+        "name": "promptvault",
+        "description": "Log and save your GitHub Copilot chat prompts and responses",
+        "isSticky": false,
+        "commands": [
+          {
+            "name": "help",
+            "description": "Show PromptVault help and usage"
+          },
+          {
+            "name": "export",
+            "description": "Open today's prompt log file"
+          },
+          {
+            "name": "status",
+            "description": "Show how many prompts are logged today"
+          },
+          {
+            "name": "clear",
+            "description": "Clear all saved prompt logs"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "promptvault.exportToday",
+        "title": "Export Today's Prompts",
+        "category": "PromptVault"
+      },
+      {
+        "command": "promptvault.exportAll",
+        "title": "Export All Prompts",
+        "category": "PromptVault"
+      },
+      {
+        "command": "promptvault.clearAll",
+        "title": "Clear All Saved Prompts",
+        "category": "PromptVault"
+      },
+      {
+        "command": "promptvault.openLog",
+        "title": "Open Today's Log",
+        "category": "PromptVault"
+      },
+      {
+        "command": "promptvault.setSavePath",
+        "title": "Set Save Path",
+        "category": "PromptVault"
+      },
+      {
+        "command": "promptvault.showStatus",
+        "title": "Show Status",
+        "category": "PromptVault"
+      }
+    ],
+    "configuration": {
+      "title": "PromptVault",
+      "properties": {
+        "promptvault.savePath": {
+          "type": "string",
+          "default": "",
+          "description": "Directory where prompt log files are saved. Defaults to ~/.promptvault if not set."
+        },
+        "promptvault.autoSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically save each prompt and response to disk."
+        },
+        "promptvault.preferredModel": {
+          "type": "string",
+          "default": "",
+          "description": "Preferred GitHub Copilot model family (e.g. 'gpt-4o', 'claude-sonnet-4-5'). Leave empty to auto-select."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "dev": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "compile": "tsc --noEmit",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.93.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.4.0"
+  }
+}
