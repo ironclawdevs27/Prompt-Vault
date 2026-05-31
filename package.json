@@ -3,7 +3,7 @@
   "displayName": "PromptVault — GitHub Copilot Logger",
   "description": "Automatically logs every GitHub Copilot chat prompt and response to organized daily text files. Never lose a Copilot conversation again.",
   "version": "1.0.0",
-  "publisher": "ironclawdevs",
+  "publisher": "ironclawdevs27",
   "license": "MIT",
   "repository": {
     "type": "git",
