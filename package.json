@@ -3,15 +3,15 @@
   "displayName": "PromptVault — GitHub Copilot Logger",
   "description": "Automatically logs every GitHub Copilot chat prompt and response to organized daily text files. Never lose a Copilot conversation again.",
   "version": "1.0.0",
-  "publisher": "promptvault",
+  "publisher": "ironclawdevs",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YOUR_GITHUB_USERNAME/PromptVault.git"
+    "url": "https://github.com/ironclawdevs27/Prompt-Vault.git"
   },
-  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/PromptVault#readme",
+  "homepage": "https://github.com/ironclawdevs27/Prompt-Vault#readme",
   "bugs": {
-    "url": "https://github.com/YOUR_GITHUB_USERNAME/PromptVault/issues"
+    "url": "https://github.com/ironclawdevs27/Prompt-Vault/issues"
   },
   "keywords": [
     "copilot",
